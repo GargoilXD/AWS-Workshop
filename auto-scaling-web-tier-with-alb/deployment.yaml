@@ -4,7 +4,7 @@
 # When this file changes, CloudFormation pulls the referenced template and
 # applies it to the stack configured in the AWS console (one-time setup).
 # Pushes that don't touch this file or template.yaml will NOT redeploy.
-template-file-path: ./template.yaml
+template-file-path: auto-scaling-web-tier-with-alb/template.yaml
 
 parameters:
   ProjectName: auto-scaling-web
