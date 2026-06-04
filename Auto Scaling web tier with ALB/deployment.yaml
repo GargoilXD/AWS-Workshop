@@ -1,0 +1,16 @@
+# CloudFormation Git sync deployment file.
+# Reference: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/git-sync-concepts-terms.html
+#
+# When this file changes, CloudFormation pulls the referenced template and
+# applies it to the stack configured in the AWS console (one-time setup).
+# Pushes that don't touch this file or template.yaml will NOT redeploy.
+template-file-path: ./template.yaml
+
+parameters:
+  ProjectName: auto-scaling-web
+  InstanceType: t3.micro
+  RequestsPerTargetTarget: "50"
+
+tags:
+  Project: auto-scaling-web
+  ManagedBy: cloudformation-gitsync
