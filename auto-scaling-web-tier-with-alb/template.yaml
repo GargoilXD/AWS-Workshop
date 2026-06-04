@@ -35,9 +35,12 @@ Parameters:
     AllowedValues: [t3.micro, t3.small, t3.medium]
 
   LatestAmazonLinuxAmiId:
-    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
-    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
-    Description: SSM parameter resolving to the latest Amazon Linux 2023 AMI.
+    Type: AWS::EC2::Image::Id
+    Default: ami-0424c2a446cde902f
+    Description: >
+      Amazon Linux 2023 AMI for eu-north-1. Hardcoded because the org SCP blocks
+      ssm:GetParameters, so the SSM resolver pattern can't be used here.
+      Update manually when a newer AMI is needed.
 
   RequestsPerTargetTarget:
     Type: Number
